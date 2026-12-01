@@ -78,7 +78,7 @@ class WC_PSEO_Options {
 		add_options_page(
 			__( 'WooCommerce Product SEO', 'woocommerce-product-seo' ),
 			__( 'WooCommerce Product SEO', 'woocommerce-product-seo' ),
-			'manage_options',
+			WC_PSEO_Capabilities::MANAGE_SETTINGS,
 			self::PAGE,
 			array( __CLASS__, 'render' )
 		);
@@ -168,7 +168,7 @@ class WC_PSEO_Options {
 	 * @return void
 	 */
 	public static function render() {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! WC_PSEO_Capabilities::can_manage_settings() ) {
 			return;
 		}
 

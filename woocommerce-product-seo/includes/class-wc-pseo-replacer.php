@@ -76,6 +76,14 @@ class WC_PSEO_Replacer {
 	const META_NOFOLLOW = '_wc_pseo_nofollow';
 
 	/**
+	 * Plugin-specific post meta key for the focus keyword used by the
+	 * read-only analysis panel.
+	 *
+	 * @var string
+	 */
+	const META_FOCUS_KEYWORD = '_wc_pseo_focus_keyword';
+
+	/**
 	 * Maximum length of a description built from the product description
 	 * template. Kept in sync with the observed baseline.
 	 *

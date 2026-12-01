@@ -15,8 +15,8 @@ Developed by ElFounder. Available on Yallashare.com.
 
 ### From the release ZIP
 
-1. Download `woocommerce-product-seo-1.2.0.zip` from the
-   [v1.2.0 release](https://github.com/saad-elalfy/raff-seo/releases/tag/v1.2.0).
+1. Download `woocommerce-product-seo-1.3.0.zip` from the
+   [v1.3.0 release](https://github.com/saad-elalfy/raff-seo/releases/tag/v1.3.0).
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**.
 3. Choose the ZIP, click **Install Now**, then **Activate**.
 4. Edit a product to set its SEO title and meta description.

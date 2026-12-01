@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       WooCommerce Product SEO
  * Plugin URI:        https://yallashare.com/
- * Description:       SEO title, meta description, structured data, Open Graph, sitemaps, canonicals, robots directives and breadcrumbs for WooCommerce product pages.
- * Version:           1.2.0
+ * Description:       SEO title, meta description, structured data, Open Graph, sitemaps, canonicals, robots directives, breadcrumbs, redirects, 404 monitoring, SEO analysis, internal links, Search Console and GA4 reports for WooCommerce product pages.
+ * Version:           1.3.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * WC requires at least: 9.0
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WC_PSEO_VERSION', '1.2.0' );
+define( 'WC_PSEO_VERSION', '1.3.0' );
 define( 'WC_PSEO_FILE', __FILE__ );
 define( 'WC_PSEO_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -34,10 +34,19 @@ require_once WC_PSEO_PATH . 'includes/class-wc-pseo-robots.php';
 require_once WC_PSEO_PATH . 'includes/class-wc-pseo-sitemap.php';
 require_once WC_PSEO_PATH . 'includes/class-wc-pseo-breadcrumbs.php';
 require_once WC_PSEO_PATH . 'includes/class-wc-pseo-upgrade.php';
+require_once WC_PSEO_PATH . 'includes/class-wc-pseo-capabilities.php';
+require_once WC_PSEO_PATH . 'includes/class-wc-pseo-crypto.php';
 require_once WC_PSEO_PATH . 'includes/class-wc-pseo-maintenance.php';
+require_once WC_PSEO_PATH . 'includes/class-wc-pseo-analysis.php';
+require_once WC_PSEO_PATH . 'includes/class-wc-pseo-links.php';
+require_once WC_PSEO_PATH . 'includes/class-wc-pseo-integrations.php';
+require_once WC_PSEO_PATH . 'includes/class-wc-pseo-search-console.php';
+require_once WC_PSEO_PATH . 'includes/class-wc-pseo-analytics.php';
+require_once WC_PSEO_PATH . 'includes/class-wc-pseo-ai.php';
 
 // The upgrade must read the stored settings before the modules do.
 WC_PSEO_Upgrade::hooks();
+WC_PSEO_Capabilities::hooks();
 
 register_activation_hook( __FILE__, array( 'WC_PSEO_Upgrade', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'WC_PSEO_Upgrade', 'deactivate' ) );
@@ -63,5 +72,10 @@ function wc_pseo_init() {
 	WC_PSEO_Sitemap::hooks();
 	WC_PSEO_Breadcrumbs::hooks();
 	WC_PSEO_Maintenance::hooks();
+	WC_PSEO_Analysis::hooks();
+	WC_PSEO_Links::hooks();
+	WC_PSEO_Integrations::hooks();
+	WC_PSEO_Analytics::hooks();
+	WC_PSEO_AI::hooks();
 }
 add_action( 'plugins_loaded', 'wc_pseo_init' );
