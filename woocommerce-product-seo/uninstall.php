@@ -8,6 +8,8 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 delete_option( 'wc_pseo_settings' );
+delete_option( 'wc_pseo_maintenance' );
+delete_option( 'wc_pseo_404_log' );
 delete_option( 'wc_pseo_version' );
 delete_option( 'wc_pseo_flush_rewrites' );
 delete_post_meta_by_key( '_wc_pseo_title' );

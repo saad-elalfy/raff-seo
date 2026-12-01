@@ -34,6 +34,7 @@ require_once WC_PSEO_PATH . 'includes/class-wc-pseo-robots.php';
 require_once WC_PSEO_PATH . 'includes/class-wc-pseo-sitemap.php';
 require_once WC_PSEO_PATH . 'includes/class-wc-pseo-breadcrumbs.php';
 require_once WC_PSEO_PATH . 'includes/class-wc-pseo-upgrade.php';
+require_once WC_PSEO_PATH . 'includes/class-wc-pseo-maintenance.php';
 
 // The upgrade must read the stored settings before the modules do.
 WC_PSEO_Upgrade::hooks();
@@ -61,5 +62,6 @@ function wc_pseo_init() {
 	WC_PSEO_Robots::hooks();
 	WC_PSEO_Sitemap::hooks();
 	WC_PSEO_Breadcrumbs::hooks();
+	WC_PSEO_Maintenance::hooks();
 }
 add_action( 'plugins_loaded', 'wc_pseo_init' );
