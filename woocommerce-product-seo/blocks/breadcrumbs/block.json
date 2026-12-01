@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wc-pseo/breadcrumbs",
+	"title": "Product breadcrumbs",
+	"category": "widgets",
+	"icon": "arrow-right-alt2",
+	"description": "Show the WooCommerce product breadcrumb trail.",
+	"textdomain": "woocommerce-product-seo",
+	"editorScript": "file:./index.js",
+	"supports": {
+		"html": false,
+		"multiple": false
+	}
+}
